@@ -1,0 +1,9 @@
+Abstract:
+
+Software takes as input a hollow mesh comprised of equilateral triangles, and an incident electromagnetic field, and with this information, models the induced surface currents across the mesh according to Maxwell's equations and the physical optics computational electromagnetics method. The magnitude of the surface current across each triangle in the mesh can be plotted using a color map, for a visual representation. The software also aims to calculate the scaterring electric field, using Maxwell's equations to calculate the induced EMF from the current vector across each triangle in the mesh, and then summing these vectors to simulate a 3 dimensional electric field radiating from the mesh, the scattering field.
+
+Generating the mesh
+
+The meshes have been generated using Siemens NX 2.0 and exported as the .unv file format, which stores the mesh as an array of vertex Ids and their corresponding x, y, z spatial coordinates, and an array of triangle Ids and their corresponding 3 vertex ID's. The start of these two significant fields are indicated in the UNV format by preceding each field with a corresponding indicator number, such as 2411. The software first scans the mesh data for these markers, adds an appropriate offset in each case, and computes a starting index for the node field and the triangle field, as well as an ending index for the triangle field. 
+Before the mesh is scanned, an array of double precision floating point numbers in taken from the relevant fields of the .unv file. Some character array manipulation is necessary to convert the ASCII characters representing spatial coordinates into double precision floating point numbers. The mesh is then scanned and parsed from this array of relevant data. Two special functions are implemented to build a matrix to represent the node data, and a seperate matrix to represent the triangle data. 
+
